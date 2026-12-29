@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ktaskman"
+version = "0.1.0"
+description = "Windows 11-style Task Manager built natively in PyQt6 for Kubuntu / KDE Plasma."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "PyQt6>=6.4",
+    "psutil>=5.9",
+]
+keywords = ["task-manager", "system-monitor", "kde", "plasma", "kubuntu", "pyqt6", "linux"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+]
+
+[project.scripts]
+ktaskman = "run:main"
+
+[tool.setuptools.packages.find]
+include = ["win_tm*"]
+
+[tool.setuptools]
+py-modules = ["run"]

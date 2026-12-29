@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=KTaskMan
+GenericName=System Monitor
+Comment=Windows 11-style Task Manager for KDE Plasma & Linux
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=false
+Categories=System;Monitor;Utility;
+Keywords=task;manager;process;cpu;memory;gpu;performance;systemd;mission;kde;
+StartupNotify=true

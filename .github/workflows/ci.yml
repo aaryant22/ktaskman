@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip PyQt6 psutil
+      - name: Byte-compile sources
+        run: python -m compileall -q win_tm run.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify headless GUI boot
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python -c "
+          from PyQt6.QtWidgets import QApplication
+          from win_tm.main_window import TaskManagerWindow
+          from win_tm.settings import AppSettings
+          app = QApplication([])
+          win = TaskManagerWindow(AppSettings(update_speed='paused'))
+          win.show()
+          app.processEvents()
+          win.close()
+          print('Headless GUI boot OK')
+          "
